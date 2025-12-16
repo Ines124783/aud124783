@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - BestEVENT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        .login-bg {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                        url('partyy.jpg') center/cover fixed;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="login-bg">
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card bg-black bg-opacity-75 border border-warning shadow-lg">
+            <div class="card-body p-5">
+
+                <div class="text-center mb-4">
+                    <i class="bi bi-calendar-event text-warning display-1"></i>
+                    <h2 class="text-white fw-bold mt-3">BestEVENT</h2>
+                    <p class="text-white-50">Вход в системата</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label text-warning">Email <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                <i class="bi bi-envelope text-warning"></i>
+                            </span>
+                            <input type="email" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-warning">Парола <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                <i class="bi bi-lock text-warning"></i>
+                            </span>
+                            <input type="password" id="password" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="••••••••" required>
+                            <button class="btn btn-outline-warning" type="button" onclick="togglePassword()">
+                                <i class="bi bi-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label text-white-50" for="rememberMe">Запомни ме</label>
+                        </div>
+                        <a href="#" class="text-warning text-decoration-none small">Забравена парола?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 py-2 mb-3">
+                        <i class="bi bi-box-arrow-in-right"></i> Вход
+                    </button>
+                </form>
+
+                <div class="text-center mb-3">
+                    <span class="text-white-50">Нямате акаунт?</span>
+                    <a href="register.html" class="text-warning text-decoration-none fw-bold"> Регистрирайте се</a>
+                </div>
+
+                <div class="text-center">
+                    <a href="index.html" class="btn btn-outline-warning">
+                        <i class="bi bi-arrow-left"></i> Обратно
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

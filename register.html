@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - BestEVENT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .register-bg {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('partyy.jpg') center/cover fixed;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="register-bg">
+    <div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+        <div class="col-md-8 col-lg-6">
+            <div class="card bg-black bg-opacity-75 border border-warning shadow-lg">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-calendar-event text-warning display-1"></i>
+                        <h2 class="text-white fw-bold mt-3">BestEVENT</h2>
+                        <p class="text-white-50">Създайте акаунт</p>
+                    </div>
+                    
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-warning">Име <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                        <i class="bi bi-person text-warning"></i>
+                                    </span>
+                                    <input type="text" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="Иван" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-warning">Фамилия <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                        <i class="bi bi-person text-warning"></i>
+                                    </span>
+                                    <input type="text" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="Петров" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-warning">Email <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                    <i class="bi bi-envelope text-warning"></i>
+                                </span>
+                                <input type="email" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="email@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-warning">Телефон <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                    <i class="bi bi-telephone text-warning"></i>
+                                </span>
+                                <input type="tel" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="+359 888 ..." required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-warning">Парола <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                    <i class="bi bi-lock text-warning"></i>
+                                </span>
+                                <input type="password" id="password" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="••••••••" required>
+                                <button class="btn btn-outline-warning" type="button" onclick="togglePassword('password', 'toggleIcon1')">
+                                    <i class="bi bi-eye" id="toggleIcon1"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <div class="progress" style="height: 4px;">
+                                    <div id="strengthBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <small id="strengthText" class="text-white-50">Минимум 8 символа</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-warning">Потвърди парола <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                    <i class="bi bi-lock-fill text-warning"></i>
+                                </span>
+                                <input type="password" id="confirmPassword" class="form-control bg-black bg-opacity-50 text-white border-warning" placeholder="••••••••" required>
+                                <button class="btn btn-outline-warning" type="button" onclick="togglePassword('confirmPassword', 'toggleIcon2')">
+                                    <i class="bi bi-eye" id="toggleIcon2"></i>
+                                </button>
+                            </div>
+                            <small id="matchText"></small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-warning">Град</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning bg-opacity-25 border-warning">
+                                    <i class="bi bi-geo-alt text-warning"></i>
+                                </span>
+                                <select class="form-select bg-black bg-opacity-50 text-white border-warning">
+                                    <option value="">Изберете град</option>
+                                    <option>Варна</option>
+                                    <option>София</option>
+                                    <option>Пловдив</option>
+                                    <option>Бургас</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label text-white-50" for="terms">
+                                Съгласен/на съм с <a href="#" class="text-warning">условията</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-warning w-100 py-2 mb-3">
+                            <i class="bi bi-person-plus"></i> Регистрирай се
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mb-3">
+                        <span class="text-white-50">Вече имате акаунт?</span>
+                        <a href="login.html" class="text-warning text-decoration-none fw-bold"> Влезте тук</a>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="index.html" class="btn btn-outline-warning">
+                            <i class="bi bi-arrow-left"></i> Обратно
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
